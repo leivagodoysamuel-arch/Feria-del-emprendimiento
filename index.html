@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feria del Emprendimiento</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff;
+      color: #333;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(-40px);
+      animation: fall 1s ease-out forwards;
+    }
+
+    @keyframes fall {
+      from { opacity: 0; transform: translateY(-40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ENCABEZADO CON ANIMACIÓN DE BARRIDO */
+    header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #c2185b, #d81b60);
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -50%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.4) 50%,
+        rgba(255,255,255,0) 100%
+      );
+      animation: sweep 4s linear infinite;
+      transform: skewX(-20deg);
+    }
+
+    @keyframes sweep { 0% { left: -50%; } 100% { left: 100%; } }
+
+    header h1 {
+      position: relative;
+      z-index: 2;
+      font-size: 5rem;
+      font-family: 'Impact','Arial Black',sans-serif;
+      font-weight: bold;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(255,255,255,0.35), 0 0 18px rgba(255,255,255,0.25);
+    }
+
+    main {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+
+    .section img {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+
+    .text { flex: 1; }
+
+    /* Subtítulos generales */
+    .text h2, .center h2 {
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 15px;
+      text-shadow: 0 0 6px rgba(233,30,99,0.25);
+      color: #e91e63;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Emoticonos por subtítulo */
+    .burgers::before { content: "🍔"; margin-right: 6px; }
+    .burgers::after  { content: "🍔"; margin-left: 6px; }
+
+    .tacos::before { content: "🌮"; margin-right: 6px; }
+    .tacos::after  { content: "🌮"; margin-left: 6px; }
+
+    .pizza::before { content: "🍕"; margin-right: 6px; }
+    .pizza::after  { content: "🍕"; margin-left: 6px; }
+
+    .ramen::before { content: "🍜"; margin-right: 6px; }
+    .ramen::after  { content: "🍜"; margin-left: 6px; }
+
+    /* Alineaciones */
+    .text h2 { justify-content: flex-start; }
+    .center h2 { justify-content: center; text-align: center; }
+
+    .text p, .center p { font-size: 1.1rem; color: #000; }
+
+    .center { text-align: center; }
+    .center img { margin: 20px auto; display: block; max-width:500px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.18); }
+
+    /* BOTONES REDONDOS Y EFECTO BRILLO */
+    .menu-btn,
+    .year-btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #e91e63, #f06292);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(233, 63, 131, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .menu-btn:hover,
+    .year-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 26px rgba(233, 63, 131, 0.25);
+    }
+
+    .anime-glow::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        130deg,
+        rgba(255,255,255,0) 20%,
+        rgba(255,255,255,0.8) 50%,
+        rgba(255,255,255,0) 80%
+      );
+      animation: animeShine 1.5s ease-in-out infinite;
+    }
+
+    @keyframes animeShine {
+      0% { left: -75%; top: -50%; opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { left: 125%; top: 50%; opacity: 0.3; }
+    }
+
+    #menu-section {
+      max-width: 900px;
+      margin: 24px auto;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height .45s ease, opacity .35s ease;
+      text-align: center;
+      border-radius: 12px;
+    }
+    #menu-section.open {
+      max-height: 1200px;
+      opacity: 1;
+    }
+    #menu-section img {
+      width: 90%;
+      max-width: 700px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      margin: 14px auto 28px;
+      display: block;
+    }
+
+    footer {
+      background: #e91e63;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.06);
+    }
+
+    /* RECOMENDACIONES */
+    .recomendaciones {
+      background: rgba(255, 192, 203, 0.2);
+      border-left: 6px solid #e91e63;
+      border-radius: 10px;
+      padding: 20px 25px;
+      box-shadow: 0 3px 10px rgba(233, 30, 99, 0.15);
+      font-family: 'Century Gothic', sans-serif;
+      width: 90%;
+      margin: 0 auto 50px;
+    }
+
+    .recomendaciones h2 {
+      color: #e91e63;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .recomendaciones p {
+      color: #333;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      header h1 { font-size: 3rem; }
+      .text h2, .center h2 { font-size: 1.5rem; }
+      .section img { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Feria del Emprendimiento</h1>
+  </header>
+
+  <main>
+    <div class="section">
+      <div class="text">
+        <h2 class="burgers">La feria del emprendimiento</h2>
+        <p>
+          La feria del emprendimiento es un entorno de comercio en el cual muchos estudiantes tienen la oportunidad de promover sus productos para sacar de allí una ganancia.
+          Durante muchos años se ha venido trayendo a la institución educativa Bicentenario, y en varias promociones se han visto beneficiados de este evento.
+        </p>
+      </div>
+      <img src="imagen1.jpg" alt="Puesto de comida">
+    </div>
+
+    <div class="section">
+      <img src="imagen2.jpg" alt="Mazorca asada">
+      <div class="text">
+        <h2 class="tacos">¿Qué ocurre en la feria de emprendimiento?</h2>
+        <p>
+          La feria del emprendimiento es un espacio de interacción en el que los estudiantes de 11º grado ofrecen sus productos a los grados inferiores, con la finalidad de que puedan obtener una ganancia económica que será utilizada posteriormente en asuntos de su promoción.  
+          Este evento es muy importante ya que nos demuestra la creatividad, ingenio y capacidad publicitaria de los estudiantes que están por graduarse.
+        </p>
+      </div>
+    </div>
+
+    <div class="center">
+      <h2 class="pizza">¿Cuándo?</h2>
+      <img src="imagen3.jpg" alt="Evento en el colegio">
+      <p>
+        El día <b>31 de octubre (Halloween) del año 2025</b> se realizará la feria del emprendimiento, un evento atractivo para todo tipo de estudiantes de diferentes niveles educativos.  
+        Esta feria sirve con el fin de que la promoción <b>AETERIUM</b> pueda recaudar dinero para la fiesta de grado, y en este evento se dispondrán de diferentes productos únicos y exquisitos, como comidas rápidas, asados y bebidas deliciosas.
+      </p>
+      <p>
+        Este evento comenzará después de lo que se conoce como <b>"Concurso de disfraces"</b>, que es el preámbulo de la organización del evento más esperado por todas las promociones cada año.
+      </p>
+      <img src="imagen4.jpg" alt="Participante disfrazado" style="max-width:400px;">
+    </div>
+
+    <div class="recomendaciones">
+      <h2>🍜 Recomendaciones</h2>
+      <p>
+        Se recomienda tener un control adecuado de los productos, ofrecer precios accesibles, mantener la higiene y la presentación, además de una buena publicidad para atraer más clientes.
+        Recuerda que la creatividad y la actitud positiva son claves para un buen emprendimiento.
+      </p>
+    </div>
+
+    <div style="text-align:center;">
+      <button id="menuBtn" class="menu-btn anime-glow" aria-expanded="false" aria-controls="menu-section">🍽️ Consultar Menú</button>
+    </div>
+
+    <div id="menu-section" role="region" aria-hidden="true">
+      <h2 class="pizza">Nuestro Menú</h2>
+      <img src="menu.jpg" alt="Menú de la feria">
+    </div>
+
+    <!-- NUEVA SECCIÓN: SITIO -->
+    <div class="section">
+      <div class="text">
+        <h2 class="tacos">Sitio</h2>
+        <p>
+          El colegio <b>Institución Educativa Bicentenario</b> será el lugar que prestará sus instalaciones para este evento de gran magnitud, una tradición del colegio.  
+          Se realizará en la <b>cancha principal</b>, mientras que las <b>inscripciones en la zona roja</b> se venderán una semana y días antes del evento.
+        </p>
+      </div>
+      <img src="imagen5.jpg" alt="Lugar del evento">
+    </div>
+
+    <!-- AÑOS ANTERIORES -->
+    <div class="center">
+      <h2 class="burgers">Años anteriores</h2>
+      <div class="year-buttons">
+        <button class="year-btn anime-glow">2022</button>
+        <button class="year-btn anime-glow">2023</button>
+        <button class="year-btn anime-glow">2024</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2025 Feria del Emprendimiento - Institución Educativa Bicentenario
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu-section');
+    btn.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      menu.setAttribute('aria-hidden', String(!isOpen));
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.textContent = isOpen ? '✖️ Cerrar Menú' : '🍽️ Consultar Menú';
+    });
+  </script>
+</body>
+</html>
